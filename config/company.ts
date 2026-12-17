@@ -17,6 +17,11 @@ export const company = {
     "Срок зависит от наличия материалов, сложности обработки и загрузки цеха. Назовём его после согласования чертежей и закрепим в договоре.",
   demo: true,
 };
-export const site = process.env.NEXT_PUBLIC_SITE_URL || "https://mera.example";
+export const staticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const site = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://mera.example"
+).replace(/\/$/, "");
+export const privacyUrl = site + (staticExport ? "/privacy/" : "/privacy");
 export const telephone = "tel:" + company.phone.replace(/[^+\d]/g, "");
 export const whatsapp = "https://wa.me/" + company.whatsapp;

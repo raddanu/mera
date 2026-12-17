@@ -13,16 +13,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title,
   description,
-  alternates: { canonical: "/" },
+  alternates: { canonical: site + "/" },
   openGraph: {
     title,
     description,
-    url: "/",
+    url: site + "/",
     siteName: c.name,
     type: "website",
     locale: "ru_RU",
     images: [
-      { url: "/images/walnut.webp", alt: "Кухня с островом из травертина" },
+      {
+        url: site + "/images/walnut.webp",
+        alt: "Кухня с островом из травертина",
+      },
     ],
   },
 };

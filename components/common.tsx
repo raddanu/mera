@@ -8,7 +8,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { company, telephone, whatsapp } from "@/config/company";
+import { basePath, company, telephone, whatsapp } from "@/config/company";
 import { track } from "@/lib/analytics";
 
 export type Panel =
@@ -33,7 +33,7 @@ export function Photo({
 }) {
   return (
     <Image
-      src={"/images/" + name + ".webp"}
+      src={basePath + "/images/" + name + ".webp"}
       alt={alt}
       fill
       sizes={sizes}

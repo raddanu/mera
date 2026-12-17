@@ -7,7 +7,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { company } from "@/config/company";
+import { basePath, company } from "@/config/company";
 import { projects, slides } from "@/config/projects";
 import {
   Actions,
@@ -128,11 +128,11 @@ export function Hero() {
             <picture>
               <source
                 media="(max-width: 760px)"
-                srcSet="/images/portrait.webp"
+                srcSet={basePath + "/images/portrait.webp"}
               />
               <img
                 className="absolute inset-0 w-full h-full object-cover"
-                src="/images/walnut.webp"
+                src={basePath + "/images/walnut.webp"}
                 alt={project.name + " — " + project.materials}
                 fetchPriority="high"
                 width={1668}

@@ -1,4 +1,6 @@
-import { site } from "@/config/company";
+import { privacyUrl, site } from "@/config/company";
+export const dynamic = "force-static";
+
 export default function sitemap() {
-  return [{ url: site + "/" }, { url: site + "/privacy" }];
+  return [{ url: site + "/" }, { url: privacyUrl }];
 }

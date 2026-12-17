@@ -1,14 +1,15 @@
-import { company as c } from "@/config/company";
+import Link from "next/link";
+import { company as c, privacyUrl } from "@/config/company";
 export const metadata = {
   title: "Политика конфиденциальности | " + c.name,
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: privacyUrl },
 };
 export default function Privacy() {
   return (
     <main className="wrap privacy">
-      <a className="textlink" href="/">
+      <Link className="textlink" href="/">
         ← На главную
-      </a>
+      </Link>
       <h1>Политика конфиденциальности</h1>
       {c.demo && (
         <p>

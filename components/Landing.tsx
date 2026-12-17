@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUp, Calculator, MessageCircle, Phone, Ruler } from "lucide-react";
 import { MotionConfig } from "framer-motion";
@@ -62,7 +63,7 @@ function Footer() {
               приведены для примера.
             </span>
           )}
-          <a href="/privacy">Политика конфиденциальности</a>
+          <Link href="/privacy">Политика конфиденциальности</Link>
         </div>
       </div>
       <div className="quick">

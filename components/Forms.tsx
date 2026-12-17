@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { basePath, staticExport } from "@/config/company";
 import { useRef, useState, type FormEvent } from "react";
 import {
   Check,
@@ -51,7 +53,7 @@ export function LeadForm({
     if (issue) return;
     set("busy");
     try {
-      const r = await fetch("/api/leads", {
+      const r = await fetch(basePath + "/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type, context, answers, name, phone, consent }),
@@ -77,6 +79,32 @@ export function LeadForm({
     }
     set("");
     track("lead_error", { type });
+  }
+  if (staticExport) {
+    return (
+      <div className="lead">
+        {!quote && <h2>{leadTitles[type]}</h2>}
+        <p>Приём заявок в этой версии сайта отключён.</p>
+        {quote && (
+          <details>
+            <summary>Ваш выбор · {answers[0]}</summary>
+            {answers.map((answer, index) => (
+              <p key={fields[index]}>
+                {fields[index]} — {answer}
+              </p>
+            ))}
+          </details>
+        )}
+        {back && (
+          <div className="form-bottom">
+            <button type="button" className="back" onClick={back}>
+              <ArrowLeft />
+              Назад
+            </button>
+          </div>
+        )}
+      </div>
+    );
   }
   if (status === "success")
     return (
@@ -147,9 +175,9 @@ export function LeadForm({
         <input type="checkbox" name="consent" required />
         <span>
           Соглашаюсь на обработку данных согласно{" "}
-          <a href="/privacy" target="_blank">
+          <Link href="/privacy" target="_blank">
             политике конфиденциальности
-          </a>
+          </Link>
         </span>
       </label>
       {error && <p role="alert">{error}</p>}
